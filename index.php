@@ -312,7 +312,7 @@ $formValue = static function (string $key, array $record, array $old): string {
                     <label>Password<input name="password" type="password" minlength="10" autocomplete="<?= $view === 'login' ? 'current-password' : 'new-password' ?>" required><?php if (!empty($errors['password'])): ?><small class="field-error"><?= e($errors['password']) ?></small><?php endif; ?></label>
                     <button class="button button-wide" type="submit"><?= $view === 'login' ? 'Sign in' : 'Create account' ?></button>
                 </form>
-                <p class="auth-switch"><?= $view === 'login' ? 'New to Kindred? <a href="index.php?view=register">Create an account</a>' : 'Already have an account? <a href="index.php?view=login">Sign in</a>' ?></p>
+                <p class="auth-switch"><?= $view === 'login' ? 'New to OCFS? <a href="index.php?view=register">Create an account</a>' : 'Already have an account? <a href="index.php?view=login">Sign in</a>' ?></p>
             </div>
         </section>
 
