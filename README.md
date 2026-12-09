@@ -1,4 +1,4 @@
-# Kindred — Online Charity Fundraising
+#  Online Charity Fundraising
 
 A responsive PHP and MySQL application for charities to publish fundraising campaigns, donors to contribute and follow their impact, and administrators to manage users, charities, campaigns, and donations.
 
