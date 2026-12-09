@@ -134,6 +134,7 @@ h1, h2, h3, p { margin-top: 0; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
 th { padding: 14px 16px; background: #f5f7f3; color: #718078; font-size: 11px; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
 td { padding: 15px 16px; border-top: 1px solid #eef0eb; color: #68756d; white-space: nowrap; }
+.campaign-thumbnail { display: block; width: 72px; height: 48px; border-radius: 4px; object-fit: cover; }
 .strong-cell { color: var(--ink); font-weight: 600; }
 .role-pill { padding: 5px 8px; border-radius: 20px; background: #eaf1ea; color: var(--green); font-size: 11px; text-transform: capitalize; }
 .row-actions { display: flex; align-items: center; gap: 12px; }

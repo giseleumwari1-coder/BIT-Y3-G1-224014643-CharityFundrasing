@@ -21,7 +21,7 @@ Run the cases against a fresh database populated by `seed.sql`. Record the actua
 | 8 | Security | Submit a donation without a valid CSRF token | HTTP 403; no state change | Passed |
 | 9 | Security | Sign in using a wrong password | Generic login error; no session is authenticated | Passed |
 | 10 | Authorization | As a donor, open `index.php?view=users` or post a CRUD action | HTTP 403 or sign-in redirect; no record changes | Passed |
-| 11 | Happy | As admin, create a charity and a campaign for it | Records are created and campaign is visible | Passed |
+| 11 | Happy | As admin, create a charity and a campaign for it | Records are created; campaign appears with the same title-matched image on the homepage and campaign management page | Pending |
 | 12 | Failure | Create another charity using an existing registration number | Validation error; duplicate row is not created | Passed error is shown |
 | 13 | Happy | As admin, edit a campaign target/end date and a donation amount | Each existing record changes once and success message appears | Passed |
 | 14 | Failure | Delete a charity that still has a campaign | Friendly constraint message; charity remains | Passed charity cannot be deleted |

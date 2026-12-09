@@ -81,3 +81,20 @@ function valid_entity(string $entity): bool
 {
     return in_array($entity, ['users', 'charities', 'campaigns', 'donations'], true);
 }
+
+function campaign_image_path(string $title): string
+{
+    if (stripos($title, 'orphan') !== false || stripos($title, 'child') !== false) {
+        return 'assets/images/orphan-support.jpg';
+    }
+    if (stripos($title, 'classroom') !== false || stripos($title, 'school') !== false || stripos($title, 'education') !== false) {
+        return 'assets/images/classroom.jpg';
+    }
+    if (stripos($title, 'garden') !== false || stripos($title, 'plant') !== false) {
+        return 'assets/images/community-garden.jpg';
+    }
+    if (stripos($title, 'meal') !== false || stripos($title, 'food') !== false) {
+        return 'assets/images/community-meal.jpg';
+    }
+    return 'assets/images/community-support.jpg';
+}

@@ -15,6 +15,10 @@ if (isset($_GET['api']) && $_GET['api'] === 'campaigns') {
     header('Cache-Control: no-store');
     $search = trim(scalar_string($_GET['q'] ?? ''));
     $results = list_campaigns($search);
+    foreach ($results as &$campaign) {
+        $campaign['image_path'] = campaign_image_path($campaign['title']);
+    }
+    unset($campaign);
     echo json_encode(
         ['data' => $results, 'meta' => ['count' => count($results)]],
         JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE
@@ -258,21 +262,9 @@ $formValue = static function (string $key, array $record, array $old): string {
             <div class="campaign-grid" id="campaign-list">
                 <?php foreach ($campaigns as $campaign): ?>
                     <?php $progress = min(100, (float)$campaign['raised_amount'] / (float)$campaign['target_amount'] * 100); ?>
-                    <?php
-                    $campaignImage = 'assets/images/community-support.jpg';
-                    if (stripos($campaign['title'], 'orphan') !== false || stripos($campaign['title'], 'child') !== false) {
-                        $campaignImage = 'assets/images/orphan-support.jpg';
-                    } elseif (stripos($campaign['title'], 'classroom') !== false || stripos($campaign['title'], 'school') !== false || stripos($campaign['title'], 'education') !== false) {
-                        $campaignImage = 'assets/images/classroom.jpg';
-                    } elseif (stripos($campaign['title'], 'garden') !== false || stripos($campaign['title'], 'plant') !== false) {
-                        $campaignImage = 'assets/images/community-garden.jpg';
-                    } elseif (stripos($campaign['title'], 'meal') !== false || stripos($campaign['title'], 'food') !== false) {
-                        $campaignImage = 'assets/images/community-meal.jpg';
-                    }
-                    ?>
                     <article class="campaign-card">
                         <div class="campaign-image">
-                            <img src="<?= e($campaignImage) ?>" alt="<?= e($campaign['title']) ?>">
+                            <img src="<?= e(campaign_image_path($campaign['title'])) ?>" alt="<?= e($campaign['title']) ?>">
                             <span class="campaign-tag"><?= e($campaign['charity_name']) ?></span>
                         </div>
                         <div class="campaign-body">
@@ -306,7 +298,7 @@ $formValue = static function (string $key, array $record, array $old): string {
             <div class="auth-aside"><p class="eyebrow">Kindness, in motion</p><h1>Your generosity<br>can go a long way.</h1><p>Join a community turning compassion into real-world change.</p></div>
             <div class="panel auth-panel">
                 <p class="eyebrow"><?= $view === 'login' ? 'Welcome back' : 'Start here' ?></p>
-                <h2><?= $view === 'login' ? 'Sign in to Kindred' : 'Create your account' ?></h2>
+                <h2><?= $view === 'login' ? 'Sign in to OCFS' : 'Create your account' ?></h2>
                 <p class="muted"><?= $view === 'login' ? 'Continue supporting the causes you love.' : 'Follow your giving and find causes that move you.' ?></p>
                 <form method="post" class="stack-form" novalidate>
                     <?= csrf_field() ?>
@@ -339,14 +331,14 @@ $formValue = static function (string $key, array $record, array $old): string {
                 <div class="table-wrap"><table><thead><tr>
                     <?php if ($view === 'users'): ?><th>Username</th><th>Email</th><th>Role</th><th>Joined</th>
                     <?php elseif ($view === 'charities'): ?><th>Charity</th><th>Registration no.</th><th>Contact email</th>
-                    <?php elseif ($view === 'campaigns'): ?><th>Campaign</th><th>Charity</th><th>Raised</th><th>Target</th><th>Ends</th>
+                    <?php elseif ($view === 'campaigns'): ?><th>Image</th><th>Campaign</th><th>Charity</th><th>Raised</th><th>Target</th><th>Ends</th>
                     <?php else: ?><th>Campaign</th><th>Donor</th><th>Amount</th><th>Date</th><?php endif; ?>
                     <?php if ($user['role'] === 'admin'): ?><th>Actions</th><?php endif; ?>
                 </tr></thead><tbody>
                     <?php foreach ($rows as $row): ?><tr>
                         <?php if ($view === 'users'): ?><td><?= e($row['username']) ?></td><td><?= e($row['email']) ?></td><td><span class="role-pill"><?= e($row['role']) ?></span></td><td><?= e(date('M j, Y', strtotime($row['created_at']))) ?></td>
                         <?php elseif ($view === 'charities'): ?><td class="strong-cell"><?= e($row['name']) ?></td><td><?= e($row['registration_no']) ?></td><td><?= e($row['contact_email']) ?></td>
-                        <?php elseif ($view === 'campaigns'): ?><td class="strong-cell"><?= e($row['title']) ?></td><td><?= e($row['charity_name']) ?></td><td>$<?= e(number_format((float)$row['raised_amount'], 2)) ?></td><td>$<?= e(number_format((float)$row['target_amount'], 2)) ?></td><td><?= e(date('M j, Y', strtotime($row['end_date']))) ?></td>
+                        <?php elseif ($view === 'campaigns'): ?><td><img class="campaign-thumbnail" src="<?= e(campaign_image_path($row['title'])) ?>" alt="<?= e($row['title']) ?>"></td><td class="strong-cell"><?= e($row['title']) ?></td><td><?= e($row['charity_name']) ?></td><td>$<?= e(number_format((float)$row['raised_amount'], 2)) ?></td><td>$<?= e(number_format((float)$row['target_amount'], 2)) ?></td><td><?= e(date('M j, Y', strtotime($row['end_date']))) ?></td>
                         <?php else: ?><td class="strong-cell"><?= e($row['campaign_title']) ?></td><td><?= e($row['donor_name']) ?></td><td>$<?= e(number_format((float)$row['amount'], 2)) ?></td><td><?= e(date('M j, Y', strtotime($row['donated_at']))) ?></td><?php endif; ?>
                         <?php if ($user['role'] === 'admin'): ?>
                             <?php $rowId = $row[['users' => 'user_id', 'charities' => 'charity_id', 'campaigns' => 'campaign_id', 'donations' => 'donation_id'][$view]]; ?>

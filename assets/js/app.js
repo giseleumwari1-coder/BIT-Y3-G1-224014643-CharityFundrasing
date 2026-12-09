@@ -46,16 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const card = makeElement("article", "campaign-card");
             const image = makeElement("div", "campaign-image");
             const photo = document.createElement("img");
-            const title = campaign.title.toLowerCase();
-            photo.src = title.includes("orphan") || title.includes("child")
-                ? "assets/images/orphan-support.jpg"
-                : title.includes("classroom") || title.includes("school") || title.includes("education")
-                ? "assets/images/classroom.jpg"
-                : title.includes("garden") || title.includes("plant")
-                    ? "assets/images/community-garden.jpg"
-                    : title.includes("meal") || title.includes("food")
-                        ? "assets/images/community-meal.jpg"
-                        : "assets/images/community-support.jpg";
+            photo.src = campaign.image_path;
             photo.alt = campaign.title;
             image.append(photo, makeElement("span", "campaign-tag", campaign.charity_name));
             const body = makeElement("div", "campaign-body");
